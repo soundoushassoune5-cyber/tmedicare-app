@@ -1,3 +1,4 @@
+import ClinicClock from './components/clinic/ClinicClock';
 import { useState } from 'react';
 import WaitingRoomDice from './components/clinic/WaitingRoomDice';
 import Navbar from './components/layout/Navbar';
@@ -7,6 +8,7 @@ import DoctorCard from './components/doctors/DoctorCard';
 
 function App() {
   const [isNightShift, setIsNightShift] = useState(false);
+  const [showClock, setShowClock] = useState(true);
 
   const activeDoctors = 6;
   const patientsAssigned = 14;
@@ -43,12 +45,21 @@ function handleToggleAvailability(id) {
       <div className="tm-container">
 
         <ClinicStatusBanner />
+
           <button
             className="tm-btn-primary"
             onClick={() => setIsNightShift(prev => !prev)}
           >
             {isNightShift ? "Mode Jour" : "Mode Garde de Nuit"}
           </button>
+          <button
+              className="tm-btn-secondary"
+              onClick={() => setShowClock(prev => !prev)}
+            >
+              {showClock ? "Masquer Horloge" : "Afficher Horloge"}
+            </button>
+
+            {showClock && <ClinicClock isNightShift={isNightShift} />}
         <section className="tm-kpi-grid">
 
           <article className="tm-kpi-card">
