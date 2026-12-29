@@ -1,4 +1,5 @@
 import Navbar from './components/layout/Navbar';
+import ClinicStatusBanner from './components/clinic/ClinicStatusBanner';
 import Footer from './components/layout/Footer';
 
 function App() {
@@ -14,6 +15,8 @@ function App() {
       <Navbar />
 
       <div className="tm-container">
+
+        <ClinicStatusBanner />
 
         <section className="tm-kpi-grid">
 
