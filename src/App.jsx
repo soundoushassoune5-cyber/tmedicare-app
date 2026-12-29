@@ -1,8 +1,54 @@
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+
 function App() {
+
+  const activeDoctors = 6;
+  const availableDoctors = 4;
+  const patientsAssigned = 14;
+  const appointmentsToday = 11;
+
   return (
     <div className="tm-app">
-      <h1>Tanger Medicare</h1>
-      <p>Application de gestion de clinique</p>
+
+      <Navbar />
+
+      <div className="tm-container">
+
+        <section className="tm-kpi-grid">
+
+          <article className="tm-kpi-card">
+            <span>Médecins Actifs</span>
+            <strong>{activeDoctors}</strong>
+          </article>
+
+          <article className="tm-kpi-card">
+            <span>Disponibles</span>
+            <strong className="text-teal">
+              {availableDoctors}
+            </strong>
+          </article>
+
+          <article className="tm-kpi-card">
+            <span>Patients Orientés</span>
+            <strong className="text-amber">
+              {patientsAssigned}
+            </strong>
+          </article>
+
+          <article className="tm-kpi-card">
+            <span>RDV du Jour</span>
+            <strong className="text-blue">
+              {appointmentsToday}
+            </strong>
+          </article>
+
+        </section>
+
+      </div>
+
+      <Footer />
+
     </div>
   );
 }
