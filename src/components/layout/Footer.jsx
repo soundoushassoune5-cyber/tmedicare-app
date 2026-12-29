@@ -8,6 +8,7 @@ function Footer() {
       </p>
       <p>Développé avec Vite + React</p>
     </footer>
+    
   );
 }
 
